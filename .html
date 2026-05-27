@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Testimonial Cards</title>
+    <style>
+        :root {
+            color-scheme: dark light;
+            font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: #f3f4f6;
+            color: #111827;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            background: radial-gradient(circle at top, rgba(79, 70, 229, 0.12), transparent 32%),
+                        radial-gradient(circle at bottom right, rgba(34, 197, 94, 0.12), transparent 30%),
+                        #f3f4f6;
+        }
+
+        .page {
+            width: min(1200px, 100%);
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .cards {
+            display: grid;
+            gap: 1.5rem;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .card {
+            padding: 1.75rem;
+            border-radius: 1.5rem;
+            background: white;
+            box-shadow: 0 18px 50px rgba(15, 23, 42, 0.08);
+            min-height: 240px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card--dark {
+            background: #111827;
+            color: #f9fafb;
+        }
+
+        .card--border {
+            background: transparent;
+            border: 1px solid rgba(31, 41, 55, 0.12);
+        }
+
+        .card--image {
+            position: relative;
+            padding: 0;
+            overflow: hidden;
+            min-height: 380px;
+        }
+
+        .card--image::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: url('https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=1000&q=80') center/cover no-repeat;
+            filter: saturate(0.8) brightness(0.9);
+        }
+
+        .card--image::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(17, 24, 39, 0.15), rgba(17, 24, 39, 0.75));
+        }
+
+        .card--image .card__content {
+            position: relative;
+            z-index: 1;
+            color: white;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            gap: 1rem;
+            padding: 1.75rem;
+        }
+
+        .card--highlight {
+            background: #111827;
+            color: white;
+            min-height: 260px;
+            justify-content: flex-start;
+            gap: 1rem;
+        }
+
+        .card__quote {
+            font-size: 1rem;
+            line-height: 1.85;
+            letter-spacing: -0.02em;
+            margin: 0;
+        }
+
+        .card__quote strong {
+            display: block;
+            margin-top: 1rem;
+            color: #fbbf24;
+        }
+
+        .testimonial-meta {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .avatar {
+            width: 52px;
+            height: 52px;
+            border-radius: 9999px;
+            overflow: hidden;
+            display: grid;
+            place-items: center;
+            background: #cbd5e1;
+        }
+
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .meta-text {
+            display: grid;
+            gap: 0.15rem;
+        }
+
+        .meta-text span:first-child {
+            font-weight: 700;
+        }
+
+        .card--dark .meta-text span:last-child {
+            color: rgba(255, 255, 255, 0.72);
+        }
+
+        .meta-text span:last-child {
+            color: rgba(31, 41, 55, 0.72);
+            font-size: 0.92rem;
+        }
+
+        .stars {
+            display: inline-flex;
+            gap: 0.15rem;
+            font-size: 1rem;
+            color: #fbbf24;
+        }
+
+        .card--highlight h2 {
+            margin: 0;
+            font-size: clamp(1.5rem, 2vw, 2rem);
+        }
+
+        .card--highlight p {
+            margin: 0;
+            line-height: 1.8;
+            color: rgba(243, 244, 246, 0.92);
+        }
+
+        .carousel-card {
+            grid-column: 1 / -1;
+            padding: 1.75rem;
+            border-radius: 1.75rem;
+            background: white;
+            box-shadow: 0 24px 70px rgba(15, 23, 42, 0.08);
+        }
+
+        .carousel-inner {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .carousel-arrow {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            border: 1px solid rgba(31, 41, 55, 0.12);
+            background: white;
+            color: #111827;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        .carousel-content {
+            flex: 1;
+            display: grid;
+            gap: 1rem;
+            min-width: 220px;
+        }
+
+        .carousel-content p {
+            margin: 0;
+            line-height: 1.85;
+            color: #374151;
+        }
+
+        .carousel-dots {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .dot {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: #f3f4f6;
+            color: #111827;
+            font-weight: 700;
+            border: 1px solid transparent;
+        }
+
+        .dot.active {
+            background: #111827;
+            color: white;
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .carousel-author {
+            font-weight: 700;
+            color: #111827;
+            text-align: center;
+            margin-top: 0.5rem;
+        }
+
+        @media (max-width: 900px) {
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .carousel-inner {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="page">
+        <div class="cards">
+            <article class="card card--dark">
+                <p class="card__quote">Tenho resolvido todos os projetos do roadmap.sh e fiquei surpreso com o quanto evoluí desde que comecei. Altamente recomendado!</p>
+                <div class="testimonial-meta">
+                    <div class="avatar">
+                        <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=100&q=80" alt="Foto do perfil de Kyojiro Rengoku">
+                    </div>
+                    <div class="meta-text">
+                        <span>Kyojiro Rengoku</span>
+                        <span>Junior Frontend Developer</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="card card--border">
+                <p class="card__quote">Desde que iniciei minha carreira em 2021, só segui um recurso: roadmap.sh. Ele me ajudou a ir de zero a empregado e mudar a trajetória financeira da minha família.</p>
+                <div class="testimonial-meta">
+                    <div class="avatar">
+                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=100&q=80" alt="Foto do perfil de Artem Jones">
+                    </div>
+                    <div class="meta-text">
+                        <span>Artem Jones</span>
+                        <span>Junior Frontend Developer</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="card card--image">
+                <div class="card__content">
+                    <div>
+                        <div class="stars">★★★★★</div>
+                        <h2>Jackie Mackle</h2>
+                    </div>
+                    <p>I find myself recommending roadmap.sh to all the interns or junior developers. It’s a great way to skill up and grow in your career.</p>
+                </div>
+            </article>
+
+            <article class="card card--highlight">
+                <div class="stars">★★★★★</div>
+                <h2>Jackie Mackle</h2>
+                <p>Roadmap.sh é um recurso incrível. Eu tive sorte de descobrir durante a graduação em 2018. Na época era um único repositório com três imagens, e hoje impacta milhões de vidas.</p>
+            </article>
+        </div>
+
+        <section class="carousel-card">
+            <div class="carousel-inner">
+                <button class="carousel-arrow" aria-label="Anterior">‹</button>
+                <div class="carousel-content">
+                    <p>roadmap.sh é um recurso incrível. Tive sorte em descobrir durante meus dias de universidade em 2018. Na época era apenas um repositório com três imagens. É impressionante ver o impacto que teve em milhões de vidas desde então.</p>
+                    <div class="carousel-dots">
+                        <div class="dot active">A</div>
+                        <div class="dot">J</div>
+                        <div class="dot">M</div>
+                    </div>
+                </div>
+                <button class="carousel-arrow" aria-label="Próximo">›</button>
+            </div>
+            <div class="carousel-author">Artem Jones</div>
+        </section>
+    </main>
+</body>
+</html>
